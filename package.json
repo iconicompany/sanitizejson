@@ -1,0 +1,28 @@
+{
+  "name": "@iconicompany/sanitizejson",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iconicompany/sanitizejson.git"
+  },
+  "description": "Sanitize and repair JSON strings from AI responses",
+  "main": "index.ts",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "validate": "bun test.ts",
+    "test": "bun test.ts"
+  },
+  "dependencies": {
+    "@qraftr/json-repair": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
