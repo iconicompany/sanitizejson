@@ -1,6 +1,6 @@
 {
   "name": "@iconicompany/sanitizejson",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iconicompany/sanitizejson.git"
@@ -21,8 +21,5 @@
   },
   "peerDependencies": {
     "typescript": "^5"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   }
 }

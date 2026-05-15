@@ -35,6 +35,12 @@ export function cleanJsonString(jsonString: string): string {
 
     if (start !== -1 && end !== -1 && end > start) {
       content = content.substring(start, end + 1);
+    } else {
+      // If no JSON markers are found, check if it's a valid JSON primitive
+      const isPrimitive = /^(true|false|null|[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?|"(?:\\.|[^"\\])*")$/.test(content);
+      if (!isPrimitive) {
+        throw new Error(`No JSON structure (object or array) found in the response. Content starts with: "${content.substring(0, 100)}..."`);
+      }
     }
   }
 

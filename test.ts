@@ -30,6 +30,7 @@ const testCases = [
 
 let failed = 0;
 
+console.log("Running standard test cases...");
 for (const { name, input, expected } of testCases) {
   try {
     const result = cleanJsonString(input);
@@ -49,6 +50,56 @@ for (const { name, input, expected } of testCases) {
     console.error(`❌ Test failed with error: ${name}`);
     console.error(e);
     failed++;
+  }
+}
+
+console.log("\nRunning primitive and error test cases...");
+
+const errorCases = [
+  {
+    name: "Server error text",
+    input: "A server error occurred. Please try again.",
+    shouldThrow: true
+  },
+  {
+    name: "JSON primitive true",
+    input: "true",
+    expected: "true"
+  },
+  {
+    name: "JSON primitive number",
+    input: "123.45",
+    expected: "123.45"
+  },
+  {
+    name: "JSON primitive string",
+    input: "\"just a string\"",
+    expected: "\"just a string\""
+  }
+];
+
+for (const { name, input, expected, shouldThrow } of errorCases) {
+  try {
+    const result = cleanJsonString(input);
+    if (shouldThrow) {
+      console.error(`❌ Test failed: ${name} (should have thrown)`);
+      failed++;
+    } else {
+      if (result !== expected) {
+        console.error(`❌ Test failed: ${name}. Got: ${result}, Expected: ${expected}`);
+        failed++;
+      } else {
+        console.log(`✅ Test passed: ${name}`);
+      }
+    }
+  } catch (e: any) {
+    if (shouldThrow) {
+      console.log(`✅ Test passed: ${name} (threw as expected: ${e.message})`);
+    } else {
+      console.error(`❌ Test failed with error: ${name}`);
+      console.error(e);
+      failed++;
+    }
   }
 }
 
